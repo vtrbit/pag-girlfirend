@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feliz Aniversário, Maria Paula 💜</title>
+
+<!-- Música de fundo -->
+<audio autoplay loop>
+  <source src="https://proxy.cliptomp3.com/?url=https://youtu.be/8b-WwN4H7lE" type="audio/mp3">
+</audio>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+  body{
+    background:radial-gradient(circle at top,#5c0faf,#2b0c47);
+    color:white;
+    overflow-x:hidden;
+    text-align:center;
+    min-height:100vh;
+  }
+
+  /* Fundo estrelado */
+  .stars{position:fixed;inset:0;z-index:-1;}
+  .star{position:absolute;width:2px;height:2px;background:white;border-radius:50%;opacity:0.8;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{50%{opacity:0.3;}100%{opacity:0.8;}}
+
+  /* Título */
+  header{padding:40px 20px;margin-top:20px;}
+  header h1{font-size:2.6rem;animation:fadeDown 1s ease forwards;opacity:0;}
+  @keyframes fadeDown{from{transform:translateY(-40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+  /* Digitação */
+  #typewriter{
+    font-size:1.6rem;
+    margin-top:15px;
+    letter-spacing:1px;
+    min-height:40px;
+  }
+
+  /* Corações */
+  .heart{position:fixed;bottom:-20px;font-size:20px;color:#ff9de7;animation:rise linear forwards;opacity:0.8;}
+  @keyframes rise{from{transform:translateY(0) scale(1);opacity:1;}to{transform:translateY(-120vh) scale(1.6);opacity:0;}}
+
+  /* Modo noite */
+  body.night{background:radial-gradient(circle at bottom,#120020,#000);}
+  #nightToggle{position:fixed;bottom:20px;right:20px;z-index:10;padding:10px 20px;border:none;border-radius:8px;background:#ffffff33;color:white;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(5px);}  
+
+  /* Foto principal */
+  #foto-principal{
+    width:80%;
+    max-width:320px;
+    border-radius:20px;
+    margin:30px auto;
+    display:block;
+    box-shadow:0 0 20px #00000055;
+  }
+
+  /* CARTA 3D */
+  .carta-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    perspective: 1800px;
+  }
+
+  .carta-3D {
+    width: 320px;
+    height: 420px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.4s ease;
+    cursor: pointer;
+  }
+
+  .carta-3D:hover {
+    transform: rotateY(180deg);
+  }
+
+  .carta-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+
+  .carta-front {
+    background: #7d3c98;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .carta-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carta-back {
+    background: #9b59b6;
+    transform: rotateY(180deg);
+    padding: 20px;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .carta-back h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Botão surpresa */
+  #surpresaBtn{
+    margin-top:40px;
+    background:#ffffff22;
+    padding:12px 26px;
+    border-radius:12px;
+    border:none;
+    color:white;
+    font-size:1.3rem;
+    cursor:pointer;
+    backdrop-filter:blur(5px);
+  }
+
+  #modalBg{
+    position:fixed;inset:0;background:#000000aa;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:0.3s;
+  }
+  #modalBg.show{opacity:1;pointer-events:auto;}
+  #modal{
+    background:#2c0047;padding:30px;border-radius:18px;max-width:90%;color:white;
+    font-size:1.3rem;line-height:1.7;
+  }
+  #closeModal{margin-top:20px;padding:10px 20px;background:#ffffff22;border:none;border-radius:8px;color:white;font-size:1rem;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <h1>Feliz Aniversário, Maria Paula 💜</h1>
+  <div id="typewriter"></div>
+</header>
+
+<!-- FOTO PRINCIPAL -->
+<!-- CARTA 3D -->
+<div class="carta-container">
+  <div class="carta-3D">
+
+    <div class="carta-face carta-front">
+      <img src="fotoNN.jpeg" alt="Foto dela">
+    </div>
+
+    <div class="carta-face carta-back">
+      <h2>Para você, meu amor… 💜</h2>
+      <p>Eu te amo.</p>
+      <p>Eu amo seu sorriso.</p>
+      <p>Amo seus olhos.</p>
+      <p>Amo cada detalhe que faz você ser você.</p>
+      <p>Obrigado por existir na minha vida.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Botão surpresa -->
+<button id="surpresaBtn">💌 Abrir Surpresa</button>
+
+<!-- Modal -->
+<div id="modalBg">
+  <div id="modal">
+    <p>Meu amor, você ilumina minha vida de um jeito que ninguém jamais iluminou. Obrigado por existir, por sorrir, por ser tão você. Eu te amo mais do que qualquer palavra consegue explicar. 💜✨</p>
+    <button id="closeModal">Fechar</button>
+  </div>
+</div>
+
+<!-- Modo noite -->
+<button id="nightToggle">🌙</button>
+
+<script>
+/* Estrelas */
+const starContainer=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDuration=(2+Math.random()*3)+'s';
+  starContainer.appendChild(s);
+}
+
+/* Digitação */
+const tw=document.getElementById('typewriter');
+const msgs=[
+  "Eu te amo 💜",
+  "Eu amo seu sorriso ✨",
+  "Amo seus olhos 💕",
+  "Você é tudo pra mim",
+  "Meu mundo fica melhor com você",
+  "Você é o amor da minha vida"
+];
+let i=0,j=0;
+function type(){
+  let t=msgs[i];
+  if(j<t.length){
+    tw.textContent+=t.charAt(j);
+    j++;
+    setTimeout(type,70);
+  }else{
+    setTimeout(()=>{tw.textContent="";j=0;i=(i+1)%msgs.length;type();},1500);
+  }
+}
+type();
+
+/* Corações */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent='❤';
+  h.style.left=Math.random()*100+'%';
+  h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},600);
+
+/* Modo noite */
+nightToggle.onclick=()=>document.body.classList.toggle('night');
+
+/* Modal */
+const modalBg=document.getElementById('modalBg');
+document.getElementById('surpresaBtn').onclick=()=>modalBg.classList.add('show');
+document.getElementById('closeModal').onclick=()=>modalBg.classList.remove('show');
+</script>
+
+</body>
+</html>
